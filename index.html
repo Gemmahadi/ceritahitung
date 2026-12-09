@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CeritaHitung: 40 soal cerita Kurikulum Merdeka, 3 diagnosis hambatan, bar model interaktif — anak gagal soal cerita bukan karena tak bisa hitung</title>
+<meta name="description" content="CeritaHitung mendiagnosis kenapa anak gagal soal cerita matematika: hambatan membaca, pemodelan, atau berhitung. 40 soal cerita Kurikulum Merdeka kelas 4–6 dengan bar model interaktif.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🧮 <span>CeritaHitung</span></div>
+  <nav class="mainnav" aria-label="Navigasi utama">
+    <button class="navbtn active" data-nav="beranda" id="nav-beranda">Beranda</button>
+    <button class="navbtn" data-nav="latihan" id="nav-latihan">Latihan</button>
+    <button class="navbtn" data-nav="diagnosis" id="nav-diagnosis">Diagnosis</button>
+    <button class="navbtn" data-nav="dashboard" id="nav-dashboard">Dashboard Guru</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ BERANDA ============ -->
+<section id="view-beranda" class="view active">
+  <div class="hero">
+    <h1>CeritaHitung</h1>
+    <p class="tagline">40 soal cerita Kurikulum Merdeka, 3 diagnosis hambatan, bar model interaktif — anak gagal soal cerita bukan karena tak bisa hitung</p>
+    <p class="subtag">Soal cerita menuntut 3 kemampuan sekaligus: <strong>membaca</strong> → <strong>memodelkan</strong> → <strong>menghitung</strong>. Kalau satu tahap macet, jawabannya ikut salah — padahal anaknya bisa berhitung. CeritaHitung mencari tahu <strong>di tahap mana</strong> anak macet, supaya latihannya tepat sasaran.</p>
+    <div class="cta-row">
+      <button class="btn btn-primary btn-big" data-goto="latihan">▶ Mulai Latihan</button>
+      <button class="btn btn-accent btn-big" data-goto="diagnosis">🔍 Ikut Diagnosis (6 soal)</button>
+    </div>
+  </div>
+
+  <div class="stats" role="list" aria-label="Angka-angka CeritaHitung">
+    <div class="stat" role="listitem"><div class="stat-num" id="stat-soal">40</div><div class="stat-label">soal cerita asli</div></div>
+    <div class="stat" role="listitem"><div class="stat-num">3</div><div class="stat-label">diagnosis hambatan<br>(Baca · Model · Hitung)</div></div>
+    <div class="stat" role="listitem"><div class="stat-num">6</div><div class="stat-label">topik matematika</div></div>
+    <div class="stat" role="listitem"><div class="stat-num">4–6</div><div class="stat-label">kelas Kurikulum Merdeka</div></div>
+    <div class="stat" role="listitem"><div class="stat-num">6</div><div class="stat-label">soal per diagnosis</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Kenapa soal cerita terasa sulit?</h2>
+    <p>Dalam asesmen PISA 2022, skor literasi matematika Indonesia <strong>366</strong>, jauh di bawah rata-rata OECD <strong>472</strong> — dan hanya <strong>18%</strong> siswa Indonesia yang mencapai minimal Level 2, dibanding <strong>69%</strong> di negara OECD. (Sumber: OECD, <em>PISA 2022 Results, Volume I</em>, 2023.)</p>
+    <p>Soal cerita bukan sekadar soal hitung. Anak harus <strong>membaca</strong> dan memilah angka yang penting, <strong>memodelkan</strong> hubungan antar-angka, baru <strong>menghitung</strong>. Nilai yang salah tidak memberi tahu guru tahap mana yang macet — CeritaHitung memberi tahu.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cara mainnya — 3 tahap di setiap soal</h2>
+    <ol class="steps">
+      <li><strong>🔍 Tahap 1 — BACA:</strong> pilih angka-angka yang penting dari soal. Angka pengecoh ikut muncul — jangan sampai tertipu!</li>
+      <li><strong>🧱 Tahap 2 — MODEL:</strong> susun bar model interaktif. Klik, tambah segmen, isi nilainya sampai bar-nya menggambarkan soal.</li>
+      <li><strong>✏️ Tahap 3 — HITUNG:</strong> pilih operasinya, lalu tulis jawaban akhirnya.</li>
+    </ol>
+    <p>Setiap tahap langsung diberi umpan balik. Kalau salah, ada hint bertingkat — bukan langsung diberi jawaban.</p>
+  </div>
+
+  <div class="card">
+    <h2>Untuk guru &amp; orang tua</h2>
+    <p><strong>Mode Diagnosis</strong> memberi 6 soal acak lalu menghasilkan <strong>Laporan Diagnosis</strong>: skor per hambatan (Baca / Model / Hitung), hambatan dominan, dan rekomendasi latihan spesifik. Laporan bisa dicetak atau disimpan sebagai PDF. <strong>Dashboard Guru</strong> merekap semua latihan yang pernah dikerjakan di perangkat ini: akurasi per topik dan per tahap, plus soal yang paling sering salah.</p>
+    <p class="muted">Semua data tersimpan lokal di perangkat (localStorage). Tidak ada akun, tidak ada data yang dikirim ke mana pun, dan aplikasi ini jalan sepenuhnya offline.</p>
+  </div>
+</section>
+
+<!-- ============ LATIHAN ============ -->
+<section id="view-latihan" class="view">
+  <h2>Mode Latihan</h2>
+  <p class="muted">Pilih satu soal, kerjakan 3 tahapnya: Baca → Model → Hitung.</p>
+  <div id="daftar-filter" class="filters">
+    <label>Kelas
+      <select id="filter-kelas">
+        <option value="semua">Semua kelas</option>
+        <option value="4">Kelas 4</option>
+        <option value="5">Kelas 5</option>
+        <option value="6">Kelas 6</option>
+      </select>
+    </label>
+    <label>Topik
+      <select id="filter-topik">
+        <option value="semua">Semua topik</option>
+        <option value="penjumlahan">Penjumlahan</option>
+        <option value="pengurangan">Pengurangan</option>
+        <option value="perkalian">Perkalian</option>
+        <option value="pembagian">Pembagian</option>
+        <option value="pecahan">Pecahan</option>
+        <option value="desimal">Desimal</option>
+      </select>
+    </label>
+  </div>
+  <div id="daftar-soal" class="soal-grid"></div>
+
+  <div id="area-soal" class="hidden">
+    <div class="soal-header">
+      <div>
+        <span class="badge" id="soal-id"></span>
+        <span class="badge" id="soal-meta"></span>
+      </div>
+      <button class="btn btn-ghost" id="btn-tutup-soal">✕ Tutup soal</button>
+    </div>
+    <div class="soal-teks" id="soal-teks"></div>
+    <div class="tahap-bar" id="tahap-bar">
+      <span class="tahap-pill" data-tahap="1">1 · BACA</span>
+      <span class="tahap-pill" data-tahap="2">2 · MODEL</span>
+      <span class="tahap-pill" data-tahap="3">3 · HITUNG</span>
+    </div>
+
+    <!-- Tahap 1 -->
+    <div id="tahap-1" class="tahap-panel">
+      <h3>🔍 Tahap 1 — BACA: angka mana yang penting?</h3>
+      <p>Klik <strong>semua</strong> angka yang dipakai untuk menjawab soal ini. Hati-hati, ada angka pengecoh yang tidak dipakai!</p>
+      <div id="chip-angka" class="chips"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-cek-baca">Periksa</button>
+        <button class="btn btn-ghost" id="btn-hint-baca">💡 Minta Hint</button>
+      </div>
+      <p class="hint" id="hint-baca" hidden></p>
+      <p class="feedback" id="feedback-baca" aria-live="polite"></p>
+      <div class="btn-row"><button class="btn btn-accent hidden" id="btn-lanjut-1">Lanjut ke Tahap 2 →</button></div>
+    </div>
+
+    <!-- Tahap 2 -->
+    <div id="tahap-2" class="tahap-panel hidden">
+      <h3>🧱 Tahap 2 — MODEL: susun bar model-nya</h3>
+      <p id="instruksi-model"></p>
+      <div id="area-model"></div>
+      <div id="preview-bar" class="preview-bar" aria-label="Pratinjau bar model"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-cek-model">Periksa Model</button>
+        <button class="btn btn-ghost" id="btn-hint-model">💡 Minta Hint</button>
+      </div>
+      <p class="hint" id="hint-model" hidden></p>
+      <p class="feedback" id="feedback-model" aria-live="polite"></p>
+      <div class="btn-row"><button class="btn btn-accent hidden" id="btn-lanjut-2">Lanjut ke Tahap 3 →</button></div>
+    </div>
+
+    <!-- Tahap 3 -->
+    <div id="tahap-3" class="tahap-panel hidden">
+      <h3>✏️ Tahap 3 — HITUNG: operasi apa, berapa hasilnya?</h3>
+      <p>Pilih operasi yang tepat, lalu tulis jawaban akhirnya.</p>
+      <div class="operasi-grid" id="operasi-grid" role="radiogroup" aria-label="Pilih operasi">
+        <label class="operasi-opt"><input type="radio" name="operasi" value="penjumlahan"> ➕ Penjumlahan</label>
+        <label class="operasi-opt"><input type="radio" name="operasi" value="pengurangan"> ➖ Pengurangan</label>
+        <label class="operasi-opt"><input type="radio" name="operasi" value="perkalian"> ✖️ Perkalian</label>
+        <label class="operasi-opt"><input type="radio" name="operasi" value="pembagian"> ➗ Pembagian</label>
+      </div>
+      <label class="jawab-label">Jawaban akhir <span id="jawaban-format"></span>
+        <input type="text" id="input-jawaban" inputmode="decimal" autocomplete="off" placeholder="Tulis jawabanmu di sini">
+      </label>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-cek-hitung">Periksa Jawaban</button>
+        <button class="btn btn-ghost" id="btn-hint-hitung">💡 Minta Hint</button>
+      </div>
+      <p class="hint" id="hint-hitung" hidden></p>
+      <p class="feedback" id="feedback-hitung" aria-live="polite"></p>
+      <div class="btn-row"><button class="btn btn-accent hidden" id="btn-lanjut-3">Lihat Hasil ✓</button></div>
+    </div>
+
+    <!-- Ringkasan soal -->
+    <div id="ringkasan-soal" class="tahap-panel hidden">
+      <h3 id="ringkasan-judul">🎉 Soal selesai!</h3>
+      <div id="ringkasan-isi"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-soal-berikutnya">Soal Berikutnya →</button>
+        <button class="btn btn-ghost" id="btn-kembali-daftar">Kembali ke Daftar Soal</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIAGNOSIS ============ -->
+<section id="view-diagnosis" class="view">
+  <h2>Mode Diagnosis</h2>
+  <p class="muted">Kerjakan <strong>6 soal acak</strong> (kelas 4–6, semua topik). Sesudah itu kamu mendapat <strong>Laporan Diagnosis</strong>: skor per hambatan, hambatan dominan, dan rekomendasi latihan.</p>
+  <div id="diagnosis-intro" class="card">
+    <h3>Apa yang diukur?</h3>
+    <ul>
+      <li><strong>Baca</strong> — bisa memilah angka penting dari angka pengecoh?</li>
+      <li><strong>Model</strong> — bisa menggambarkan hubungan antar-angka dengan bar model?</li>
+      <li><strong>Hitung</strong> — bisa memilih operasi yang benar dan menghitung dengan tepat?</li>
+    </ul>
+    <p>Skor dihitung dari <strong>jawaban benar pada percobaan pertama</strong> di tiap tahap. Jadi jangan asal tebak — pikirkan dulu!</p>
+    <button class="btn btn-accent btn-big" id="btn-mulai-diagnosis">▶ Mulai Diagnosis (6 soal)</button>
+  </div>
+
+  <div id="diagnosis-progres" class="hidden">
+    <p><strong>Soal diagnosis <span id="diag-posisi">1</span> dari 6</strong></p>
+    <div class="progress"><div id="diag-bar" class="progress-fill"></div></div>
+  </div>
+  <div id="diagnosis-area"></div>
+
+  <div id="laporan-diagnosis" class="hidden">
+    <div class="card laporan">
+      <h3>📋 Laporan Diagnosis — CeritaHitung</h3>
+      <p class="muted">Tanggal: <span id="laporan-tanggal"></span> · 6 soal acak · Skor = % benar pada percobaan pertama</p>
+      <div id="laporan-skor" class="laporan-skor"></div>
+      <div id="laporan-dominan" class="laporan-dominan"></div>
+      <div id="laporan-rekomendasi"></div>
+      <h4>Rincian per soal</h4>
+      <table class="tabel" id="laporan-tabel">
+        <thead><tr><th>Soal</th><th>Topik</th><th>Baca</th><th>Model</th><th>Hitung</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="btn-row print-hide">
+        <button class="btn btn-primary" id="btn-cetak">🖨️ Cetak / Simpan PDF</button>
+        <button class="btn btn-accent" id="btn-ulang-diagnosis">🔄 Ulangi Diagnosis</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="view-dashboard" class="view">
+  <h2>Dashboard Guru / Orang Tua</h2>
+  <p class="muted">Rekap semua latihan dan diagnosis yang dikerjakan di perangkat ini. Data tersimpan lokal dan bisa dihapus kapan saja.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="dash-total">0</div><div class="stat-label">soal selesai dikerjakan</div></div>
+    <div class="stat"><div class="stat-num" id="dash-percobaan">0</div><div class="stat-label">total percobaan menjawab</div></div>
+    <div class="stat"><div class="stat-num" id="dash-diagnosis">0</div><div class="stat-label">diagnosis selesai</div></div>
+  </div>
+  <div class="card">
+    <h3>Akurasi per tahap (percobaan pertama)</h3>
+    <div id="dash-per-tahap"></div>
+  </div>
+  <div class="card">
+    <h3>Akurasi per topik (tahap Hitung, percobaan pertama)</h3>
+    <div id="dash-per-topik"></div>
+  </div>
+  <div class="card">
+    <h3>Soal yang paling sering salah</h3>
+    <div id="dash-sering-salah"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-ghost" id="btn-hapus-data">🗑️ Hapus Semua Data Latihan</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>CeritaHitung — prototype untuk ConstructEd 2026 (Devpost). 40 soal cerita Kurikulum Merdeka kelas 4–6. Jalan offline, tanpa akun, tanpa data keluar dari perangkat.</p>
+  <p class="muted">Sumber angka PISA: OECD, <em>PISA 2022 Results, Volume I</em> (2023) — skor matematika Indonesia 366 vs rata-rata OECD 472; 18% siswa Indonesia mencapai minimal Level 2 (OECD: 69%).</p>
+</footer>
+
+<script src="data/problems.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
